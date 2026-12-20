@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href = "css/style.css"
+</head>
+<body>
+    <header class = "navBar">
+
+        <div class="logo">
+            <span class = "logo-icon">FR</span>
+            <span class = "logo-text">| FashionRack</span>
+
+        </div>
+
+        <nav class = "nav-links">
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Products   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Customers   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">🛒 Orders   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Dashboard   </button>
+                    
+        </nav>
+
+       
+    </div>
+
+    </header>
+
+
+    <div class="right-section">
+
+        <div class="search-box" >
+            <input type="text" placeholder="Search Product">
+            <button aria-label="Search Product">⌕</button>
+        </div>
+
+    </div>
+
+    <div class="filter-buttons">
+    
+    
+    <button class="label" onclick="window.location.href='index.html'" placeholder="allItemsOnAction">All Items</button>
+    <button class="label" onclick="window.location.href='shirts.html'" placeholder="shirtsOnAction">Shirts & Tops</button>
+    <button class="label"  onclick="window.location.href='pants.html'" >Pants & Bottoms</button>
+    <button class="label"  onclick="window.location.href='frocks.html'" >Frocks</button>
+    <button class="label"  onclick="window.location.href='acces.html'" >Accessories & Outerwear</button>
+   
+   </div>
+
+
+
+ <div class="catalog-grid">
+  
+
+</div>
+
+<!-- Pop-up footer bar -->
+<div class="order-bar" id="orderBar" hidden>
+    <span id="orderBarText">0 items</span>
+    <button type="button" id="orderBarBtn">View Order ▲</button>
+</div>
+
+<div class="order-overlay" id="orderOverlay" hidden></div>
+
+<!-- Order panel -->
+<aside class="order-panel" id="orderPanel" aria-label="Current order" hidden>
+    <div class="op-header">
+        <h3>Current Order <span id="opOrderNo"></span></h3>
+        <button type="button" class="op-close" id="opClose" aria-label="Close">✕</button>
+    </div>
+
+    <div class="op-customer">
+        <div class="op-row">
+            <label for="opCustomer">Selected Customer:</label>
+            <a href="customers.html">✎ Edit/New Customer</a>
+        </div>
+        <select id="opCustomer" autocomplete="off"></select>
+    </div>
+
+    <div class="op-items-head"><span>Cart items</span><span>Quantity</span></div>
+    <div class="op-items" id="opItems"></div>
+
+    <div class="op-totals">
+        <div class="op-row"><span>Subtotal</span><span id="opSubtotal">Rs.0.00</span></div>
+
+        <div class="op-row"><span>Discount</span><span id="opDiscount">-Rs.0.00</span></div>
+        <select id="opDiscountSelect" autocomplete="off">
+            <option value="0">No discount</option>
+            <option value="0.05">5% Member Discount</option>
+            <option value="0.10">10% Student Discount</option>
+            <option value="0.15">15% Festival Discount</option>
+        </select>
+
+        
+        <div class="op-row op-total"><span>Total</span><span id="opTotal">Rs.0.00</span></div>
+    </div>
+
+    <button type="button" class="op-pay" id="opPay">PAY / COMPLETE ORDER</button>
+    <div class="op-actions">
+        <button type="button" id="opHold">⏸ Hold Order</button>
+        <button type="button" id="opCancel">✕ Cancel</button>
+    </div>
+</aside>
+
+
+<script src="app/access.js"></script>
+<script src="app/appCatlog.js"></script>
+<script src="app/cart.js"></script>
+<script src="app/orderPanel.js"></script>
+<script src = "app/appCatlog.js"></script>
+<script src="app/cart.js"></script>
+   
+
+    
+    </body>
+    </html>
+    

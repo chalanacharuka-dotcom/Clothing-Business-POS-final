@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href = "css/style.css"
+</head>
+
+<body>
+    <header class = "navBar">
+
+        <div class="logo">
+            <span class = "logo-icon">FR</span>
+            <span class = "logo-text">| FashionRack</span>
+
+        </div>
+
+        <nav class = "nav-links">
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Products   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Customers   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">🛒 Orders   </button>
+
+            <div class="nav-item"></div>
+            <button class = "nav-button">Dashboard   </button>
+                    
+        </nav>
+
+       
+    </div>
+
+    </header>
+
+    <div class="right-section">
+
+        <div class="search-box" >
+           <input type="text" id="searchProduct" name="searchProduct" placeholder="Search Product" aria-label="Search Product">
+            <button aria-label="Search Product">⌕</button>
+        </div>
+
+    </div>
+
+ 
+   <section class="managep">
+  <h2>Manage Customers</h2>
+
+    <form id="add-customer-form">
+    <label for="cname">Customer Name</label>
+    <input id="cname" type="text" name="cname"  >
+
+    <label for="gender">Gender</label>
+    <select id="gender"  >
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label for="phoneNumber">Phone Number</label>
+    <input id="phoneNumber"  type="text" name="phoneNumber"  >
+
+     <label for="age">Age</label>
+    <input id="age" type="number" min="18" step="0" name="age" >
+
+    <button type="submit" value="Add Customer" onclick="AddCustomerOnAction()">Add Customer</button>
+    
+
+  </form>
+
+
+   </section>
+
+   <script src = "app/appCustomer.js"></script>
+   </body>
+   </html>
