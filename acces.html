@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href = "css/style.css"
+    <link rel="stylesheet" href = "css/style.css">
 </head>
 <body>
     <header class = "navBar">
@@ -18,16 +18,18 @@
         <nav class = "nav-links">
 
             <div class="nav-item"></div>
-            <button class = "nav-button">Products   </button>
+            <button id="products" class = "nav-button" onclick="window.location.href='index.html'">Home   </button>
 
             <div class="nav-item"></div>
-            <button class = "nav-button">Customers   </button>
+            <button id="products" class = "nav-button" onclick="window.location.href='addProducts.html'">Add Products   </button>
 
             <div class="nav-item"></div>
-            <button class = "nav-button">🛒 Orders   </button>
+            <button id="products" class = "nav-button" onclick="window.location.href='removeProduct.html'">Remove Products   </button>
 
             <div class="nav-item"></div>
-            <button class = "nav-button">Dashboard   </button>
+            <button id="customers" class = "nav-button" onclick="window.location.href='customers.html'">Add Customers   </button>
+
+        
                     
         </nav>
 
@@ -40,8 +42,8 @@
     <div class="right-section">
 
         <div class="search-box" >
-            <input type="text" placeholder="Search Product">
-            <button aria-label="Search Product">⌕</button>
+            <input type="search" id="searchProduct" name="searchProduct" placeholder="Search Product" autocomplete="off" aria-label="Search Product">
+            <button type="button" id="searchBtn" aria-label="Search Product">⌕</button>
         </div>
 
     </div>
@@ -113,15 +115,13 @@
 </aside>
 
 
-<script src="app/access.js"></script>
-<script src="app/appCatlog.js"></script>
-<script src="app/cart.js"></script>
-<script src="app/orderPanel.js"></script>
-<script src = "app/appCatlog.js"></script>
-<script src="app/cart.js"></script>
    
 
     
-    </body>
+    <script src="app/access.js"></script>
+    <script src="app/cart.js"></script>
+    <script src="app/orderPanel.js"></script>
+    <script src="app/search.js"></script>
+</body>
     </html>
     

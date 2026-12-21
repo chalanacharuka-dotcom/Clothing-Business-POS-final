@@ -116,29 +116,5 @@ savedProducts.forEach(p => {
         </article>`);
 });
 
-// 2. Add to cart: one listener covers old AND new cards
-grid.addEventListener("click", function (e) {
-    const btn = e.target.closest(".addtocart");
-    if (!btn) return;
 
-    const card = btn.closest(".product-card");
-    const item = {
-        name: card.querySelector("h3").textContent,
-        price: Number(card.querySelector("p").textContent.replace(/[^\d.]/g, "")),
-        image: card.querySelector("img").getAttribute("src"),
-        qty: 1
-    };
-
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const existing = cart.find(c => c.name === item.name);
-    if (existing) {
-        existing.qty++;
-    } else {
-        cart.push(item);
-    }
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    btn.textContent = "Added ✓";
-    setTimeout(() => (btn.textContent = "Add to cart"), 1000);
-});
 

@@ -1,5 +1,5 @@
-const TAX_RATE = 0.08;
-const money = n => "Rs." + n.toFixed(2);
+
+const money = n => "Rs." + Number(n).toFixed(2);
 
 const opPanel = document.getElementById("orderPanel");
 
@@ -48,8 +48,8 @@ if (opPanel) {
         const subtotal = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
         const rate = Number(opDiscountSelect.value);
         const discount = subtotal * rate;
-        const tax = (subtotal - discount) * TAX_RATE;
-        return { subtotal, discount, tax, total: subtotal - discount + tax };
+       
+        return { subtotal, discount, total: subtotal - discount  };
     }
 
     function nextOrderNo() {
@@ -57,20 +57,18 @@ if (opPanel) {
         return "#FR-" + new Date().getFullYear() + "-" + (1000 + orders.length + 1);
     }
 
-    // ---------- render ----------
+    // ---------- render panel ----------
     function renderOrderPanel() {
         const cart = getCart();
         const count = cart.reduce((sum, c) => sum + c.qty, 0);
         const t = calcTotals(cart);
 
-        // footer bar
         opBar.hidden = cart.length === 0;
         document.getElementById("orderBarText").textContent =
             count + (count === 1 ? " item" : " items") + " · " + money(t.total);
 
         if (cart.length === 0 && !opPanel.hidden) closePanel();
 
-        // items
         opItems.innerHTML = cart.map((item, i) => `
             <div class="op-item">
                 <img src="${itemImage(item)}" alt="${escapeHtml(item.name)}">
@@ -84,16 +82,14 @@ if (opPanel) {
                 <button type="button" class="op-remove" data-act="remove" data-i="${i}" aria-label="Remove">🗑</button>
             </div>`).join("");
 
-        // totals
         document.getElementById("opSubtotal").textContent = money(t.subtotal);
         document.getElementById("opDiscount").textContent = "-" + money(t.discount);
-        document.getElementById("opTax").textContent = money(t.tax);
+       
         document.getElementById("opTotal").textContent = money(t.total);
         document.getElementById("opOrderNo").textContent = nextOrderNo();
         document.getElementById("opPay").disabled = cart.length === 0;
     }
 
-    // quantity / remove
     opItems.addEventListener("click", function (e) {
         const btn = e.target.closest("button[data-act]");
         if (!btn) return;
@@ -128,12 +124,78 @@ if (opPanel) {
             discountLabel: opDiscountSelect.options[opDiscountSelect.selectedIndex].text,
             subtotal: t.subtotal,
             discount: t.discount,
-            tax: t.tax,
             total: t.total
         };
     }
 
-    // ---------- Pay ----------
+    // =====================================================
+    //                      RECEIPT
+    // =====================================================
+    const receiptModal = document.createElement("div");
+    receiptModal.id = "receiptModal";
+    receiptModal.className = "receipt-modal";
+    receiptModal.hidden = true;
+    receiptModal.innerHTML = `
+        <div class="receipt-box">
+            <div id="receiptContent"></div>
+            <div class="receipt-actions">
+                <button type="button" id="receiptPrint">🖨 Print</button>
+                <button type="button" id="receiptClose">Close</button>
+            </div>
+        </div>`;
+    document.body.appendChild(receiptModal);
+
+    function showReceipt(order) {
+        const rows = order.items.map(item => `
+            <tr>
+                <td>${escapeHtml(item.name)}</td>
+                <td class="r-num">${item.qty}</td>
+                <td class="r-num">${money(item.price)}</td>
+                <td class="r-num">${money(item.price * item.qty)}</td>
+            </tr>`).join("");
+
+        document.getElementById("receiptContent").innerHTML = `
+            <div class="receipt-head">
+                <h2>FashionRack</h2>
+                <p>Thank you for shopping with us</p>
+            </div>
+
+            <div class="receipt-meta">
+                <div><span>Order</span><span>${escapeHtml(order.orderNo)}</span></div>
+                <div><span>Date</span><span>${escapeHtml(order.date)}</span></div>
+                <div><span>Customer</span><span>${escapeHtml(order.customer)}</span></div>
+                ${order.phoneNumber ? `<div><span>Phone</span><span>${escapeHtml(order.phoneNumber)}</span></div>` : ""}
+            </div>
+
+            <table class="receipt-table">
+                <thead>
+                    <tr><th>Item</th><th class="r-num">Qty</th><th class="r-num">Price</th><th class="r-num">Total</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+
+            <div class="receipt-totals">
+                <div><span>Subtotal</span><span>${money(order.subtotal)}</span></div>
+                <div><span>Discount${order.discount > 0 ? " (" + escapeHtml(order.discountLabel) + ")" : ""}</span><span>-${money(order.discount)}</span></div>
+                
+                <div class="receipt-grand"><span>TOTAL</span><span>${money(order.total)}</span></div>
+            </div>
+
+            <p class="receipt-foot">Exchange within 7 days with this receipt.</p>`;
+
+        receiptModal.hidden = false;
+    }
+
+    window.showReceipt = showReceipt; // so other pages can reprint receipts
+
+    document.getElementById("receiptClose").addEventListener("click", function () {
+        receiptModal.hidden = true;
+    });
+    document.getElementById("receiptPrint").addEventListener("click", function () {
+        window.print();
+    });
+
+    // ---------- Pay: save the order, then show the receipt ----------
     document.getElementById("opPay").addEventListener("click", function () {
         if (getCart().length === 0) return;
 
@@ -145,7 +207,7 @@ if (opPanel) {
         saveCart([]);
         closePanel();
         renderOrderPanel();
-        alert("Order " + order.orderNo + " completed. Total: " + money(order.total));
+        showReceipt(order);
     });
 
     // ---------- Hold ----------
@@ -172,7 +234,7 @@ if (opPanel) {
         }
     });
 
-    // refresh the bar whenever "Add to cart" is clicked
+    // refresh the footer bar whenever "Add to cart" is clicked
     document.addEventListener("click", function (e) {
         if (e.target.closest(".addtocart")) renderOrderPanel();
     });

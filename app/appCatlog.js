@@ -1,6 +1,8 @@
 const grid = document.querySelector(".catalog-grid");
 const savedProducts = JSON.parse(localStorage.getItem("productList")) || [];
 
+
+
 function allItemsOnAction() {
     savedProducts.forEach(function (p) {
         grid.innerHTML += `

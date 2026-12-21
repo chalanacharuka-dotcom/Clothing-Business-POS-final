@@ -577,3 +577,18 @@ body { padding-bottom: 70px; } /* so the bar never hides your content */
     font-weight: 600;
     cursor: pointer;
 }
+
+/* Search box */
+.search-box input {
+    -webkit-appearance: none;
+    appearance: none;
+}
+.search-box input::-webkit-search-cancel-button {
+    filter: invert(1);
+    cursor: pointer;
+}
+.no-results {
+    margin: 24px 16px;
+    text-align: center;
+    color: #9ca3af;
+}

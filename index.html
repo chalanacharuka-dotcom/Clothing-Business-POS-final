@@ -18,16 +18,16 @@
         <nav class = "nav-links">
 
             <div class="nav-item"></div>
-            <button id="products" class = "nav-button" onclick="window.location.href='products.html'">Products   </button>
+            <button id="products" class = "nav-button" onclick="window.location.href='addProducts.html'">Add Products   </button>
 
             <div class="nav-item"></div>
-            <button id="customers" class = "nav-button" onclick="window.location.href='customers.html'">Customers   </button>
+            <button id="products" class = "nav-button" onclick="window.location.href='removeProduct.html'">Remove Products   </button>
 
             <div class="nav-item"></div>
-            <button class = "nav-button">🛒 Orders   </button>
+            <button id="customers" class = "nav-button" onclick="window.location.href='customers.html'">Add Customers   </button>
+            
 
-            <div class="nav-item"></div>
-            <button class = "nav-button">Dashboard   </button>
+            
                     
         </nav>
 
@@ -40,8 +40,8 @@
     <div class="right-section">
 
         <div class="search-box" >
-            <input type="text" placeholder="Search Product">
-            <button aria-label="Search Product">⌕</button>
+            <input type="search" id="searchProduct" name="searchProduct" placeholder="Search Product" autocomplete="off" aria-label="Search Product">
+            <button type="button" id="searchBtn" aria-label="Search Product">⌕</button>
         </div>
 
     </div>
@@ -54,6 +54,7 @@
     <button class="label"  onclick="window.location.href='pants.html'" >Pants & Bottoms</button>
     <button class="label"  onclick="window.location.href='frocks.html'" >Frocks</button>
     <button class="label"  onclick="window.location.href='acces.html'" >Accessories & Outerwear</button>
+
    
    </div>
 
@@ -106,10 +107,9 @@
     </div>
 </aside>
 
-<script src="app/appCatlog.js"></script>
-<script src="app/cart.js"></script>
-<script src="app/orderPanel.js"></script>
-<script src = "app/appCatlog.js"></script>
-<script src="app/cart.js"></script>
+    <script src="app/appCatlog.js"></script>
+    <script src="app/cart.js"></script>
+    <script src="app/orderPanel.js"></script>
+    <script src="app/search.js"></script>
 </body>
 </html>
